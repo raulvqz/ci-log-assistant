@@ -1,0 +1,51 @@
+log,category,group
+"AccessDenied: s3:PutObject on s3://ci-artifacts/build.zip",aws_access_denied,s3_upload
+"Upload failed: the build role is not authorized to perform s3:PutObject",aws_access_denied,s3_upload
+"AccessDeniedException while calling GetSecretValue",aws_access_denied,secret_read
+"Cannot load deployment secret: no identity-based policy allows secretsmanager:GetSecretValue",aws_access_denied,secret_read
+"AssumeRole failed with AccessDenied for role deploy-staging",aws_access_denied,assume_role
+"The CI principal is not authorized to perform sts:AssumeRole on deploy-staging",aws_access_denied,assume_role
+"AccessDeniedException: ecr:GetAuthorizationToken",aws_access_denied,ecr_login
+"Registry login failed because the runner role lacks permission for ecr:GetAuthorizationToken",aws_access_denied,ecr_login
+"AccessDeniedException when calling the Decrypt operation",aws_access_denied,kms_decrypt
+"Cannot decrypt artifact key: kms:Decrypt was explicitly denied for the build role",aws_access_denied,kms_decrypt
+"Failed to pull api:v2: manifest unknown",container_image_not_found,missing_api_tag
+"Registry has no image tagged v2 in the api repository",container_image_not_found,missing_api_tag
+"Pull failed for worker:release-18: manifest unknown",container_image_not_found,deleted_worker_tag
+"Cannot start worker: image tag release-18 was deleted from the registry",container_image_not_found,deleted_worker_tag
+"Pull by digest failed: manifest unknown",container_image_not_found,missing_digest
+"Registry lookup failed: requested image digest does not exist",container_image_not_found,missing_digest
+"Pull failed: manifest for frontend:staging not found",container_image_not_found,missing_frontend_tag
+"Frontend deployment failed because the staging image tag has not been published",container_image_not_found,missing_frontend_tag
+"Registry returned NAME_UNKNOWN: repository ci/tools does not exist",container_image_not_found,missing_repository
+"Image pull failed because the registry has no repository named ci/tools",container_image_not_found,missing_repository
+"Deployment rollout failed: context deadline exceeded",timeout,rollout_wait
+"Timed out waiting for deployment api to become available",timeout,rollout_wait
+"Artifact download failed: context deadline exceeded",timeout,download_timeout
+"Artifact server did not respond within the 30 second download limit",timeout,download_timeout
+"Health probe failed: context deadline exceeded",timeout,probe_timeout
+"Readiness check timed out waiting for response headers",timeout,probe_timeout
+"Test job exceeded its maximum execution time of 15 minutes",timeout,job_time_limit
+"Runner terminated the test job after its configured time limit expired",timeout,job_time_limit
+"Database connection failed: dial tcp 10.0.2.15:5432: i/o timeout",timeout,db_connect
+"Connection to the database timed out after 10 seconds",timeout,db_connect
+"Artifact write failed: No space left on device",disk_full,artifact_write
+"Cannot save build.zip: artifact volume has zero bytes available",disk_full,artifact_write
+"Image layer extraction failed: no space left on device",disk_full,layer_unpack
+"Cannot unpack container layer: insufficient free space on the runner disk",disk_full,layer_unpack
+"Compiler failed to write temporary file: No space left on device",disk_full,compiler_temp
+"Compilation stopped: temporary filesystem is full",disk_full,compiler_temp
+"Dependency cache write failed with ENOSPC",disk_full,dependency_cache
+"Package installation stopped because the cache partition is out of disk space",disk_full,dependency_cache
+"Cannot append to build.log: No space left on device",disk_full,log_volume
+"Log writer stopped: the log volume has reached its storage capacity",disk_full,log_volume
+"Build completed successfully",unknown,build_success
+"Pipeline finished with exit code 0",unknown,build_success
+"Could not resolve host: registry.example.com",unknown,dns_failure
+"Image pull failed: lookup registry.example.com: no such host",unknown,dns_failure
+"Unit test failed: expected status 200 but received 201",unknown,test_assertion
+"AssertionError in test_create_user: response body differs from expected value",unknown,test_assertion
+"Artifact download failed: x509: certificate signed by unknown authority",unknown,tls_failure
+"Cannot connect to artifact server: TLS certificate has expired",unknown,tls_failure
+"Database connection failed: password authentication failed for user ci",unknown,db_password
+"Migration aborted because the database rejected the supplied password",unknown,db_password

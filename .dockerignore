@@ -1,0 +1,9 @@
+**
+!requirements.txt
+!main.py
+!serve_model.py
+!artifacts/
+artifacts/*
+!artifacts/ci-log-assistant-v1.joblib
+
+!artifacts/ci-log-assistant-v2.joblib

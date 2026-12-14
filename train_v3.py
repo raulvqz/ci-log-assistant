@@ -1,9 +1,12 @@
+import argparse
+import os
 from pathlib import Path
 
 import joblib
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.pipeline import Pipeline
 
@@ -36,8 +39,7 @@ def group_folds(train):
         yield train.index[~mask], train.index[mask]
 
 
-def main():
-    train, _ = load_data()
+def train_model(train):
     pipeline = Pipeline([
         ("tfidf", TfidfVectorizer()),
         ("classifier", LogisticRegression(max_iter=1000)),
@@ -57,6 +59,42 @@ def main():
     path = Path("artifacts/ci-log-assistant-v3.joblib")
     path.parent.mkdir(exist_ok=True)
     joblib.dump(search.best_estimator_, path)
+    return search, path
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--track", action="store_true", help="Registrar el entrenamiento en MLflow")
+    args = parser.parse_args()
+    train, test = load_data()
+    if not args.track:
+        train_model(train)
+        return
+
+    import mlflow
+
+    mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5001"))
+    mlflow.set_experiment("ci-log-assistant")
+    with mlflow.start_run(run_name="train-v3", tags={"model_version": "v3"}) as run:
+        search, path = train_model(train)
+        mlflow.log_params({
+            "C": search.best_params_["classifier__C"],
+            "ngram_range": str(search.best_params_["tfidf__ngram_range"]),
+            "folds": search.n_splits_,
+            "train_size": len(train),
+            "test_size": len(test),
+        })
+        predictions = search.predict(test["log"])
+        mlflow.log_metrics({
+            "cv_f1_macro": search.best_score_,
+            "test_accuracy": accuracy_score(test["category"], predictions),
+            "test_f1_macro": f1_score(test["category"], predictions, average="macro"),
+        })
+        mlflow.log_artifact(str(path))
+        mlflow.log_table(pd.DataFrame(search.cv_results_)[
+            ["param_classifier__C", "param_tfidf__ngram_range", "mean_test_score", "rank_test_score"]
+        ], "cv_results.json")
+        print("Run ID:", run.info.run_id)
 
 
 if __name__ == "__main__":

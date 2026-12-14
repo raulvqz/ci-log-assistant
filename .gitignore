@@ -3,3 +3,8 @@ __pycache__/
 .pytest_cache/
 .env
 artifacts/
+# MLflow
+mlflow.db
+mlflow.db-*
+mlruns/
+mlartifacts/

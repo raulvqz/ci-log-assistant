@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   evaluate:
@@ -31,7 +32,7 @@ jobs:
       - name: Evaluar v3 frente a v1
         run: python evaluate.py --candidate v3
       - name: Construir imagen con v3
-        run: docker build --build-arg MODEL_VERSION=v3 -t "ci-log-assistant:v3-$GITHUB_SHA" .
+        run: docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --build-arg MODEL_VERSION=v3 -t "ci-log-assistant:v3-$GITHUB_SHA" .
       - name: Comprobar la versión dentro de la imagen
         run: |
           docker run --rm -i "ci-log-assistant:v3-$GITHUB_SHA" python - <<'PY'
@@ -44,3 +45,15 @@ jobs:
               assert response.json()["model_version"] == "v3"
               print(response.json())
           PY
+
+      - name: Publicar imagen validada en GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag "ci-log-assistant:v3-$GITHUB_SHA" "$image:v3-$GITHUB_SHA"
+          docker push "$image:v3-$GITHUB_SHA"
+          docker tag "ci-log-assistant:v3-$GITHUB_SHA" "$image:v3"
+          docker push "$image:v3"

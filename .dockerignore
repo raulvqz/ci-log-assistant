@@ -7,3 +7,4 @@ artifacts/*
 !artifacts/ci-log-assistant-v1.joblib
 
 !artifacts/ci-log-assistant-v2.joblib
+!artifacts/ci-log-assistant-v3.joblib

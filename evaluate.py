@@ -1,17 +1,18 @@
 """Compara los modelos guardados. Ejecutar desde la raíz del proyecto."""
 
+import argparse
 from pathlib import Path
 
 import joblib
 from sklearn.metrics import classification_report
 
-from dataset import test
+from train_v3 import load_data
 
 
 MIN_IMAGE_PRECISION = 0.60
 
 
-def evaluate(version):
+def evaluate(version, test):
     path = Path("artifacts") / f"ci-log-assistant-{version}.joblib"
     pipeline = joblib.load(path)
     predictions = pipeline.predict(test["log"])
@@ -20,7 +21,7 @@ def evaluate(version):
     )
 
 
-def check_quality(current, candidate):
+def check_quality(current, candidate, test, version):
     checks = [
         ("Accuracy", current["accuracy"], candidate["accuracy"], ">="),
         ("F1 macro", current["macro avg"]["f1-score"],
@@ -35,7 +36,7 @@ def check_quality(current, candidate):
         ))
 
     passed = True
-    print(f"{'Métrica':<36} {'v1':>8} {'v2':>8}   Criterio")
+    print(f"{'Métrica':<36} {'v1':>8} {version:>8}   Criterio")
     for name, reference, value, comparison in checks:
         ok = value > reference if comparison == ">" else value >= reference
         print(f"{name:<36} {reference:>8.2%} {value:>8.2%}   "
@@ -52,13 +53,21 @@ def check_quality(current, candidate):
 
 
 def main():
-    current = evaluate("v1")
-    candidate = evaluate("v2")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--candidate", choices=["v2", "v3"], default="v2")
+    version = parser.parse_args().candidate
+    if version == "v3":
+        _, test = load_data()
+    else:
+        from dataset import test
+
+    current = evaluate("v1", test)
+    candidate = evaluate(version, test)
     print(f"Logs de prueba: {len(test)}")
-    if check_quality(current, candidate):
-        print("APROBADA: v2 cumple todos los criterios.")
+    if check_quality(current, candidate, test, version):
+        print(f"APROBADA: {version} cumple todos los criterios.")
         return 0
-    print("BLOQUEADA: v2 incumple al menos un criterio.")
+    print(f"BLOQUEADA: {version} incumple al menos un criterio.")
     return 1
 
 

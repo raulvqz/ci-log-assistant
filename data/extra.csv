@@ -1,0 +1,151 @@
+log,category,group,split
+AccessDeniedException invoking lambda:UpdateFunctionCode,aws_access_denied,extra_lambda,train
+Runner role lacks permission to update Lambda function,aws_access_denied,extra_lambda,train
+Access denied for sqs:SendMessage by IAM policy,aws_access_denied,extra_sqs,train
+User is not authorized to perform sqs:SendMessage,aws_access_denied,extra_sqs,train
+AccessDeniedException: logs:CreateLogStream,aws_access_denied,extra_logs,train
+IAM policy does not allow creating CloudWatch log streams,aws_access_denied,extra_logs,train
+CloudFormation CreateStack rejected: AccessDenied,aws_access_denied,extra_cf,train
+Build role missing cloudformation:CreateStack permission,aws_access_denied,extra_cf,train
+UnauthorizedOperation: ec2:RunInstances denied,aws_access_denied,extra_ec2,train
+IAM role not authorized to launch EC2 instances,aws_access_denied,extra_ec2,train
+AccessDeniedException fetching SSM parameter,aws_access_denied,extra_ssm,train
+No identity policy allows ssm:GetParameter,aws_access_denied,extra_ssm,train
+AccessDenied on iam:PassRole,aws_access_denied,extra_pass,train
+Deployment principal lacks permission to pass IAM role,aws_access_denied,extra_pass,train
+Download failed: AccessDenied for s3:GetObject,aws_access_denied,extra_s3read,train
+Bucket policy explicitly denies s3:GetObject for runner,aws_access_denied,extra_s3read,train
+AccessDeniedException for dynamodb:Query,aws_access_denied,extra_ddb,train
+Role not authorized to query DynamoDB table,aws_access_denied,extra_ddb,train
+ECR push failed: IAM denied ecr:PutImage,aws_access_denied,extra_ecrpush,train
+Runner role lacks ecr:PutImage permission,aws_access_denied,extra_ecrpush,train
+Publish failed: AccessDenied for SNS topic,aws_access_denied,extra_sns,train
+No policy grants sns:Publish to CI role,aws_access_denied,extra_sns,train
+ECS service update rejected: AccessDeniedException,aws_access_denied,extra_ecs,test
+User lacks IAM permission for ecs:UpdateService,aws_access_denied,extra_ecs,test
+AccessDenied putting EventBridge rule,aws_access_denied,extra_events,test
+Deployment role is not authorized to perform events:PutRule,aws_access_denied,extra_events,test
+Route53 change failed with AccessDenied,aws_access_denied,extra_route,test
+IAM denied permission to change DNS records,aws_access_denied,extra_route,test
+Glue StartJobRun failed: AccessDeniedException,aws_access_denied,extra_glue,test
+CI role cannot start Glue job due to explicit deny,aws_access_denied,extra_glue,test
+Docker build: base image python:dev not found,container_image_not_found,extra_base,train
+No such image in registry for base tag dev,container_image_not_found,extra_base,train
+Helm upgrade failed: manifest unknown for chart image,container_image_not_found,extra_chart,train
+Chart references missing image version,container_image_not_found,extra_chart,train
+Failed to pull sidecar:latest: tag not found,container_image_not_found,extra_sidecar,train
+Registry contains no latest tag for sidecar,container_image_not_found,extra_sidecar,train
+No matching manifest for linux/arm64,container_image_not_found,extra_arm,train
+Image index missing requested arm64 platform,container_image_not_found,extra_arm,train
+Registry reports unknown image revision abc123,container_image_not_found,extra_sha,train
+No image exists for commit abc123,container_image_not_found,extra_sha,train
+Pull failed: image removed by cleanup policy,container_image_not_found,extra_prune,train
+Image missing after registry garbage collection,container_image_not_found,extra_prune,train
+Mirror returned 404 for image manifest,container_image_not_found,extra_mirror,train
+Image tag absent from registry mirror,container_image_not_found,extra_mirror,train
+Init container image not found,container_image_not_found,extra_init,train
+Pull init:v5 failed: manifest unknown,container_image_not_found,extra_init,train
+Registry has no image matching alias stable,container_image_not_found,extra_alias,train
+Tag stable not found in registry,container_image_not_found,extra_alias,train
+ECR ImageNotFoundException for imageTag prod,container_image_not_found,extra_ecrlookup,train
+Requested prod image does not exist in ECR,container_image_not_found,extra_ecrlookup,train
+Docker save failed: no such image backend:local,container_image_not_found,extra_local,train
+Local image backend:local missing,container_image_not_found,extra_local,train
+Cannot pull previous release: manifest unknown,container_image_not_found,extra_rollback,test
+Rollback target image tag does not exist,container_image_not_found,extra_rollback,test
+No nightly image was pushed to registry,container_image_not_found,extra_nightly,test
+Pull nightly failed: manifest not found,container_image_not_found,extra_nightly,test
+Repository name typo: registry returned NAME_UNKNOWN,container_image_not_found,extra_typo,test
+Image repository does not exist under this path,container_image_not_found,extra_typo,test
+Build stage references unknown image tools:beta,container_image_not_found,extra_multi,test
+Cannot pull tools:beta: missing manifest,container_image_not_found,extra_multi,test
+HTTP request timed out waiting for server,timeout,extra_http,train
+Client timeout exceeded while fetching headers,timeout,extra_http,train
+Git clone timed out after 60 seconds,timeout,extra_git,train
+Timeout fetching origin during checkout,timeout,extra_git,train
+Helm install failed: context deadline exceeded,timeout,extra_helm,train
+Timed out waiting for Helm release,timeout,extra_helm,train
+SSH connection timed out,timeout,extra_ssh,train
+Remote host did not respond before SSH timeout,timeout,extra_ssh,train
+Timed out waiting for state lock,timeout,extra_lock,train
+Lock acquisition exceeded time limit,timeout,extra_lock,train
+Job expired while waiting for runner,timeout,extra_queue,train
+Runner queue timeout after 20 minutes,timeout,extra_queue,train
+Socket read timeout,timeout,extra_socket,train
+Read timed out while receiving payload,timeout,extra_socket,train
+Cache restore exceeded deadline,timeout,extra_cachewait,train
+Timed out downloading dependency cache,timeout,extra_cachewait,train
+DNS lookup timed out,timeout,extra_dnswait,train
+Timeout waiting for resolver response,timeout,extra_dnswait,train
+Upload timed out after 90 seconds,timeout,extra_uploadwait,train
+Artifact upload exceeded configured deadline,timeout,extra_uploadwait,train
+Test setup timed out after 45 seconds,timeout,extra_testwait,train
+Fixture exceeded maximum wait time,timeout,extra_testwait,train
+Gateway timeout HTTP 504,timeout,extra_proxy,test
+Proxy timed out waiting for upstream,timeout,extra_proxy,test
+Registry connection timed out during pull,timeout,extra_registrywait,test
+Image download exceeded timeout limit,timeout,extra_registrywait,test
+API call failed: deadline exceeded,timeout,extra_apiwait,test
+Timed out waiting for API response,timeout,extra_apiwait,test
+Migration exceeded statement timeout,timeout,extra_migratewait,test
+Database migration timed out after 60 seconds,timeout,extra_migratewait,test
+No space left on device: inode table exhausted,disk_full,extra_inode,train
+Filesystem has no free inodes,disk_full,extra_inode,train
+Docker build failed: ENOSPC,disk_full,extra_dockerbuild,train
+Insufficient disk space for build context,disk_full,extra_dockerbuild,train
+Workspace disk is full,disk_full,extra_workspace,train
+Cannot create workspace: no space left on device,disk_full,extra_workspace,train
+Tar failed: no space left on device,disk_full,extra_archive,train
+Insufficient free space to extract archive,disk_full,extra_archive,train
+npm ERR ENOSPC during install,disk_full,extra_npm,train
+Package directory out of disk space,disk_full,extra_npm,train
+Database write failed: disk full,disk_full,extra_dbdisk,train
+No space left on device writing database pages,disk_full,extra_dbdisk,train
+Spool volume has zero free bytes,disk_full,extra_spool,train
+Write failed: spool filesystem full,disk_full,extra_spool,train
+pip wheel failed with ENOSPC,disk_full,extra_wheel,train
+Insufficient disk space for Python wheel,disk_full,extra_wheel,train
+Node storage full: 0 bytes available,disk_full,extra_node,train
+Runner disk exhausted on node 7,disk_full,extra_node,train
+Backup stopped: no free space,disk_full,extra_backup,train
+Destination filesystem is full,disk_full,extra_backup,train
+Cannot allocate temporary storage: ENOSPC,disk_full,extra_tmpfs,train
+Temporary volume out of space,disk_full,extra_tmpfs,train
+Cannot write report: disk full,disk_full,extra_report,test
+No space left on device saving test report,disk_full,extra_report,test
+Checkout failed: no space left on device,disk_full,extra_checkout,test
+Git cannot write objects: filesystem full,disk_full,extra_checkout,test
+Scratch partition has insufficient storage space,disk_full,extra_scratch,test
+ENOSPC while writing scratch file,disk_full,extra_scratch,test
+Volume full during snapshot creation,disk_full,extra_snapshot,test
+Snapshot failed: disk has no free space,disk_full,extra_snapshot,test
+SyntaxError invalid syntax in main.py,unknown,extra_syntax,train
+Python parse failed: unexpected indent,unknown,extra_syntax,train
+Git authentication failed: invalid password,unknown,extra_gitpass,train
+Remote rejected username or password,unknown,extra_gitpass,train
+Container terminated: OOMKilled,unknown,extra_oom,train
+Process killed after exceeding memory limit,unknown,extra_oom,train
+Invalid YAML at line 42,unknown,extra_yaml,train
+Configuration parsing failed: bad indentation,unknown,extra_yaml,train
+Lint failed: unused import,unknown,extra_lint,train
+Style check found trailing whitespace,unknown,extra_lint,train
+Bind failed: address already in use,unknown,extra_port,train
+Port 8001 already occupied,unknown,extra_port,train
+SSH authentication failed: invalid private key,unknown,extra_key,train
+Server rejected SSH key,unknown,extra_key,train
+Merge conflict in README.md,unknown,extra_merge,train
+Automatic merge failed: resolve conflicts,unknown,extra_merge,train
+ModuleNotFoundError: missing requests,unknown,extra_dep,train
+Python import failed: dependency unavailable,unknown,extra_dep,train
+All tests passed,unknown,extra_done,train
+Build finished successfully,unknown,extra_done,train
+Authentication failed: expired token,unknown,extra_token,train
+API rejected invalid bearer token,unknown,extra_token,train
+Connection refused by target host,unknown,extra_refused,test
+TCP connection refused on port 443,unknown,extra_refused,test
+SQL syntax error near SELECT,unknown,extra_sql,test
+Database query failed: invalid column name,unknown,extra_sql,test
+Git remote branch not found,unknown,extra_branch,test
+Checkout failed: unknown branch feature-42,unknown,extra_branch,test
+Login failed: incorrect password for admin,unknown,extra_login,test
+Invalid credentials supplied by user,unknown,extra_login,test

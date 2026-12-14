@@ -26,21 +26,21 @@ jobs:
         run: python -m pytest -q
       - name: Entrenar v1
         run: python train.py
-      - name: Entrenar v2
-        run: python train_v2.py
-      - name: Evaluar v2 frente a v1
-        run: python evaluate.py
-      - name: Construir imagen con v2
-        run: docker build --build-arg MODEL_VERSION=v2 -t "ci-log-assistant:v2-$GITHUB_SHA" .
+      - name: Entrenar v3
+        run: python train_v3.py
+      - name: Evaluar v3 frente a v1
+        run: python evaluate.py --candidate v3
+      - name: Construir imagen con v3
+        run: docker build --build-arg MODEL_VERSION=v3 -t "ci-log-assistant:v3-$GITHUB_SHA" .
       - name: Comprobar la versión dentro de la imagen
         run: |
-          docker run --rm -i "ci-log-assistant:v2-$GITHUB_SHA" python - <<'PY'
+          docker run --rm -i "ci-log-assistant:v3-$GITHUB_SHA" python - <<'PY'
           from fastapi.testclient import TestClient
           from serve_model import app
 
           with TestClient(app) as client:
               response = client.post("/predecir", json={"log": "No space left on device"})
               response.raise_for_status()
-              assert response.json()["model_version"] == "v2"
+              assert response.json()["model_version"] == "v3"
               print(response.json())
           PY

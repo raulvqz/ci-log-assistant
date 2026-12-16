@@ -21,7 +21,7 @@ def evaluate(version, test):
     )
 
 
-def check_quality(current, candidate, test, version):
+def check_quality(current, candidate, test, version, reference_label="v1"):
     checks = [
         ("Accuracy", current["accuracy"], candidate["accuracy"], ">="),
         ("F1 macro", current["macro avg"]["f1-score"],
@@ -36,11 +36,11 @@ def check_quality(current, candidate, test, version):
         ))
 
     passed = True
-    print(f"{'Métrica':<36} {'v1':>8} {version:>8}   Criterio")
+    print(f"{'Métrica':<36} {reference_label:>8} {version:>8}   Criterio")
     for name, reference, value, comparison in checks:
         ok = value > reference if comparison == ">" else value >= reference
         print(f"{name:<36} {reference:>8.2%} {value:>8.2%}   "
-              f"{comparison} v1  {'OK' if ok else 'FALLO'}")
+              f"{comparison} {reference_label}  {'OK' if ok else 'FALLO'}")
         passed = passed and ok
 
     image = "container_image_not_found"
@@ -64,7 +64,7 @@ def main():
     current = evaluate("v1", test)
     candidate = evaluate(version, test)
     print(f"Logs de prueba: {len(test)}")
-    if check_quality(current, candidate, test, version):
+    if check_quality(current, candidate, test, version, reference_label="v1"):
         print(f"APROBADA: {version} cumple todos los criterios.")
         return 0
     print(f"BLOQUEADA: {version} incumple al menos un criterio.")

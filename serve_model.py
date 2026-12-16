@@ -20,7 +20,21 @@ MODEL_PATH = (
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.pipeline = joblib.load(MODEL_PATH)
+    alias = os.getenv("MODEL_ALIAS")
+    if alias:
+        import mlflow
+
+        mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5001"))
+        name = "ci-log-assistant"
+        version = mlflow.MlflowClient().get_model_version_by_alias(name, alias).version
+        # Fijar la versión para que coincidan el modelo cargado y los logs.
+        uri = f"models:/{name}/{version}"
+        app.state.pipeline = mlflow.sklearn.load_model(uri)
+        app.state.model_version = f"registry-{version}"
+        logger.info("Modelo cargado desde %s (alias %s)", uri, alias)
+    else:
+        app.state.pipeline = joblib.load(MODEL_PATH)
+        app.state.model_version = MODEL_VERSION
     yield
 
 
@@ -48,7 +62,7 @@ def predict(request: LogRequest):
         "category": category,
         "confidence": round(confidence, 4),
         "latency_ms": round(latency, 3),
-        "model_version": MODEL_VERSION
+        "model_version": app.state.model_version
     }
 
     logger.info(json.dumps({
